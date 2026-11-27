@@ -9,32 +9,94 @@ import Footer from './components/Footer';
 import AdminPanel from './components/AdminPanel';
 import CourierOrder from './components/CourierOrder';
 import { initialProducts } from './data/initialProducts';
+import { supabase } from './lib/supabase';
 import './App.css';
 
 export default function App() {
-  const [activePage, setActivePage] = useState('home');
-  const [products, setProducts] = useState([]);
+  const [activePage, setActivePage]             = useState('home');
+  const [products, setProducts]                 = useState([]);
   const [prefilledOrderItem, setPrefilledOrderItem] = useState(null);
-  const [bagCount, setBagCount] = useState(0);
+  const [bagCount, setBagCount]                 = useState(0);
+  const [loadingProducts, setLoadingProducts]   = useState(true);
 
-  // Initialize and load products from Local Storage
+  // ─── Load products from Supabase ───────────────────────────────────────────
   useEffect(() => {
-    const savedProducts = localStorage.getItem('noor_products_v4');
-    if (savedProducts) {
-      try {
-        setProducts(JSON.parse(savedProducts));
-      } catch (err) {
-        console.error('Failed to parse local storage products, falling back to initial data', err);
-        setProducts(initialProducts);
-        localStorage.setItem('noor_products_v4', JSON.stringify(initialProducts));
-      }
-    } else {
-      setProducts(initialProducts);
-      localStorage.setItem('noor_products_v4', JSON.stringify(initialProducts));
-    }
+    loadProducts();
+
+    // Real-time subscription: re-fetch whenever products table changes
+    const channel = supabase
+      .channel('products-changes')
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => {
+        loadProducts();
+      })
+      .subscribe();
+
+    return () => supabase.removeChannel(channel);
   }, []);
 
-  // Secret access triggers (URL Hash #admin & keyboard shortcut Ctrl+Shift+A)
+  const loadProducts = async () => {
+    try {
+      const { data, error } = await supabase
+        .from('products')
+        .select(`
+          id,
+          name,
+          description,
+          price,
+          discount_price,
+          category:categories(name),
+          sizes,
+          colors,
+          status,
+          is_featured,
+          stock_quantity,
+          product_images(url, is_primary, sort_order)
+        `)
+        .eq('status', 'active')
+        .order('created_at', { ascending: false });
+
+      if (error) throw error;
+
+      if (data && data.length > 0) {
+        // Map Supabase schema → shape the customer website expects
+        const mapped = data.map(p => ({
+          id:          p.id,
+          name:        p.name,
+          price:       Number(p.price),
+          category:    p.category?.name || 'Uncategorized',
+          sizes:       p.sizes  || [],
+          colors:      p.colors || [],
+          description: p.description || '',
+          isNewArrival: p.is_featured || false,
+          isHidden:    p.status !== 'active',
+          // Pick primary image first, then first image, then null
+          image: (() => {
+            const imgs = p.product_images || [];
+            const primary = imgs.find(i => i.is_primary);
+            const first   = imgs.sort((a, b) => a.sort_order - b.sort_order)[0];
+            return (primary || first)?.url || null;
+          })(),
+        }));
+        setProducts(mapped);
+      } else {
+        // No products in Supabase yet — seed from initialProducts as fallback
+        setProducts(initialProducts);
+      }
+    } catch (err) {
+      console.error('Supabase fetch failed, falling back to initial data:', err);
+      // Fallback to localStorage or hardcoded data
+      const saved = localStorage.getItem('noor_products_v4');
+      if (saved) {
+        try { setProducts(JSON.parse(saved)); } catch { setProducts(initialProducts); }
+      } else {
+        setProducts(initialProducts);
+      }
+    } finally {
+      setLoadingProducts(false);
+    }
+  };
+
+  // ─── Secret admin access triggers ──────────────────────────────────────────
   useEffect(() => {
     const handleHashChange = () => {
       if (window.location.hash === '#admin') {
@@ -52,31 +114,35 @@ export default function App() {
     };
 
     handleHashChange();
-
     window.addEventListener('hashchange', handleHashChange);
     window.addEventListener('keydown', handleKeyDown);
-
     return () => {
       window.removeEventListener('hashchange', handleHashChange);
       window.removeEventListener('keydown', handleKeyDown);
     };
   }, []);
 
-  // Callback to pre-fill item and redirect to Courier Checkout page
+  // ─── Courier order handler ──────────────────────────────────────────────────
   const handleDirectCourierOrder = (product, selectedSize, selectedColor) => {
-    setPrefilledOrderItem({
-      product,
-      size: selectedSize,
-      color: selectedColor,
-      quantity: 1
-    });
+    setPrefilledOrderItem({ product, size: selectedSize, color: selectedColor, quantity: 1 });
     setBagCount((prev) => prev + 1);
     setActivePage('courier-order');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
-  // Renders the main content based on state routing
+  // ─── Route renderer ────────────────────────────────────────────────────────
   const renderContent = () => {
+    if (loadingProducts) {
+      return (
+        <div className="min-h-screen flex items-center justify-center">
+          <div className="text-center">
+            <div className="w-8 h-8 border-2 border-[#c19e3f] border-t-transparent rounded-full animate-spin mx-auto mb-3" />
+            <p className="text-sm text-[#555]">Loading collection...</p>
+          </div>
+        </div>
+      );
+    }
+
     switch (activePage) {
       case 'home':
         return <Home setActivePage={setActivePage} products={products} onCourierOrder={handleDirectCourierOrder} />;
@@ -90,18 +156,18 @@ export default function App() {
         return <Contact setActivePage={setActivePage} />;
       case 'courier-order':
         return (
-          <CourierOrder 
-            products={products} 
-            prefilledItem={prefilledOrderItem} 
-            setPrefilledItem={setPrefilledOrderItem} 
+          <CourierOrder
+            products={products}
+            prefilledItem={prefilledOrderItem}
+            setPrefilledItem={setPrefilledOrderItem}
           />
         );
       case 'admin':
         return (
-          <AdminPanel 
-            products={products} 
-            setProducts={setProducts} 
-            setActivePage={setActivePage} 
+          <AdminPanel
+            products={products}
+            setProducts={setProducts}
+            setActivePage={setActivePage}
           />
         );
       default:
@@ -111,17 +177,11 @@ export default function App() {
 
   return (
     <div className="flex flex-col min-h-screen bg-[#EFEDE8] text-[#101010] selection:bg-[#c19e3f] selection:text-[#101010]">
-      {/* Header and navigation with Marquee Ticker */}
       <Navbar activePage={activePage} setActivePage={setActivePage} bagCount={bagCount} />
-
-      {/* Main body viewport */}
       <main className="flex-grow">
         {renderContent()}
       </main>
-
-      {/* Footer across all pages */}
       <Footer setActivePage={setActivePage} />
     </div>
   );
 }
-
