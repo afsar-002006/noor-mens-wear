@@ -12,6 +12,11 @@ export default function Collections({ products, onCourierOrder }) {
   const [cardSelectedSizes, setCardSelectedSizes] = useState({});
   const [cardSelectedColors, setCardSelectedColors] = useState({});
 
+  const dynamicCategories = useMemo(() => {
+    const fromProducts = products.filter(p => !p.isHidden).map(p => p.category).filter(Boolean);
+    return [...new Set([...categories, ...fromProducts])];
+  }, [products]);
+
   const filteredProducts = useMemo(() => {
     return products.filter((product) => {
       if (product.isHidden) return false;
@@ -109,7 +114,7 @@ export default function Collections({ products, onCourierOrder }) {
               >
                 All Products
               </button>
-              {categories.map((category) => (
+              {dynamicCategories.map((category) => (
                 <button
                   key={category}
                   onClick={() => setSelectedCategory(category)}
