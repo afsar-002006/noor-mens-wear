@@ -1,10 +1,10 @@
 import React, { useState, useMemo } from 'react';
 import { Search, ShoppingBag, Send, AlertCircle, Sparkles } from 'lucide-react';
-import { categories, allSizes } from '../data/initialProducts';
+import { categories as initialCategories, allSizes } from '../data/initialProducts';
 
 const SHOP_WHATSAPP_NUMBER = "919080245745"; 
 
-export default function Collections({ products, onCourierOrder }) {
+export default function Collections({ products, categories: supabaseCategories = [], onCourierOrder }) {
   const [selectedCategory, setSelectedCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSizeFilter, setSelectedSizeFilter] = useState('All');
@@ -13,9 +13,12 @@ export default function Collections({ products, onCourierOrder }) {
   const [cardSelectedColors, setCardSelectedColors] = useState({});
 
   const dynamicCategories = useMemo(() => {
+    if (supabaseCategories && supabaseCategories.length > 0) {
+      return supabaseCategories;
+    }
     const fromProducts = products.filter(p => !p.isHidden).map(p => p.category).filter(Boolean);
-    return [...new Set([...categories, ...fromProducts])];
-  }, [products]);
+    return [...new Set([...initialCategories, ...fromProducts])];
+  }, [supabaseCategories, products]);
 
   const filteredProducts = useMemo(() => {
     return products.filter((product) => {

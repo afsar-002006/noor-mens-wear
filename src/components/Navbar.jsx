@@ -1,8 +1,6 @@
 import React, { useState } from 'react';
 
 export default function Navbar({ activePage, setActivePage, bagCount = 0 }) {
-  const [logoClicks, setLogoClicks] = useState(0);
-  const [clickTimeout, setClickTimeout] = useState(null);
   const [isMobileOpen, setIsMobileOpen] = useState(false);
 
   const handleNavClick = (id) => {
@@ -13,20 +11,6 @@ export default function Navbar({ activePage, setActivePage, bagCount = 0 }) {
 
   const handleLogoClick = () => {
     handleNavClick('home');
-    setLogoClicks((prev) => {
-      const nextCount = prev + 1;
-      if (nextCount >= 5) {
-        setActivePage('admin');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-        return 0;
-      }
-      if (clickTimeout) clearTimeout(clickTimeout);
-      const timeout = setTimeout(() => {
-        setLogoClicks(0);
-      }, 2000);
-      setClickTimeout(timeout);
-      return nextCount;
-    });
   };
 
   return (
@@ -103,12 +87,6 @@ export default function Navbar({ activePage, setActivePage, bagCount = 0 }) {
             >
               Contact
             </span>
-            <span 
-              className="hide-mob"
-              onClick={() => handleNavClick('admin')}
-            >
-              Admin
-            </span>
             <button 
               onClick={() => handleNavClick('courier-order')}
               className="font-semibold text-xs tracking-widest uppercase cursor-pointer"
@@ -172,17 +150,9 @@ export default function Navbar({ activePage, setActivePage, bagCount = 0 }) {
             <div>
               <button 
                 onClick={() => handleNavClick('contact')}
-                className="w-full text-left py-2 border-b border-slate-300/40"
+                className="w-full text-left py-2"
               >
                 Contact Us
-              </button>
-            </div>
-            <div>
-              <button 
-                onClick={() => handleNavClick('admin')}
-                className="w-full text-left py-2 text-gold-700 font-bold"
-              >
-                Admin Panel
               </button>
             </div>
           </div>

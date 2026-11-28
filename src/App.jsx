@@ -6,70 +6,85 @@ import NewArrivals from './components/NewArrivals';
 import Branded from './components/Branded';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
-import AdminPanel from './components/AdminPanel';
 import CourierOrder from './components/CourierOrder';
-import { initialProducts } from './data/initialProducts';
+import { initialProducts, categories as initialCategories } from './data/initialProducts';
 import { supabase } from './lib/supabase';
 import './App.css';
 
 export default function App() {
-  const [activePage, setActivePage]             = useState('home');
-  const [products, setProducts]                 = useState([]);
+  const [activePage, setActivePage]                 = useState('home');
+  const [products, setProducts]                     = useState([]);
+  const [categories, setCategories]                 = useState([]);
   const [prefilledOrderItem, setPrefilledOrderItem] = useState(null);
-  const [bagCount, setBagCount]                 = useState(0);
-  const [loadingProducts, setLoadingProducts]   = useState(true);
+  const [bagCount, setBagCount]                     = useState(0);
+  const [loadingProducts, setLoadingProducts]       = useState(true);
 
-  // ─── Load products from Supabase ───────────────────────────────────────────
+  // ─── Load products & categories from Supabase ──────────────────────────────
   useEffect(() => {
-    loadProducts();
+    loadCatalog();
 
-    // Real-time subscription: re-fetch whenever products table changes
+    // Real-time subscription: re-fetch whenever products or categories change
     const channel = supabase
-      .channel('products-changes')
+      .channel('catalog-changes')
       .on('postgres_changes', { event: '*', schema: 'public', table: 'products' }, () => {
-        loadProducts();
+        loadCatalog();
+      })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'categories' }, () => {
+        loadCatalog();
       })
       .subscribe();
 
     return () => supabase.removeChannel(channel);
   }, []);
 
-  const loadProducts = async () => {
+  const loadCatalog = async () => {
     try {
-      const { data, error } = await supabase
-        .from('products')
-        .select(`
-          id,
-          name,
-          description,
-          price,
-          discount_price,
-          category:categories(name),
-          sizes,
-          colors,
-          status,
-          is_featured,
-          stock_quantity,
-          product_images(url, is_primary, sort_order)
-        `)
-        .eq('status', 'active')
-        .order('created_at', { ascending: false });
+      const [prodRes, catRes] = await Promise.all([
+        supabase
+          .from('products')
+          .select(`
+            id,
+            name,
+            description,
+            price,
+            discount_price,
+            category:categories(name),
+            sizes,
+            colors,
+            status,
+            is_featured,
+            stock_quantity,
+            product_images(url, is_primary, sort_order)
+          `)
+          .eq('status', 'active')
+          .order('created_at', { ascending: false }),
+        supabase
+          .from('categories')
+          .select('id, name')
+          .eq('is_active', true)
+          .order('sort_order', { ascending: true })
+          .order('name', { ascending: true }),
+      ]);
 
-      if (error) throw error;
+      if (prodRes.error) throw prodRes.error;
 
-      if (data && data.length > 0) {
-        // Map Supabase schema → shape the customer website expects
-        const mapped = data.map(p => ({
-          id:          p.id,
-          name:        p.name,
-          price:       Number(p.price),
-          category:    p.category?.name || 'Uncategorized',
-          sizes:       p.sizes  || [],
-          colors:      p.colors || [],
-          description: p.description || '',
+      if (catRes.data && catRes.data.length > 0) {
+        setCategories(catRes.data.map(c => c.name));
+      } else {
+        setCategories(initialCategories);
+      }
+
+      if (prodRes.data && prodRes.data.length > 0) {
+        const mapped = prodRes.data.map(p => ({
+          id:           p.id,
+          name:         p.name,
+          price:        Number(p.price),
+          category:     p.category?.name || 'Uncategorized',
+          sizes:        p.sizes  || [],
+          colors:       p.colors || [],
+          description:  p.description || '',
           isNewArrival: p.is_featured || false,
-          isHidden:    p.status !== 'active',
-          // Pick primary image first, then first image, then null
+          isHidden:     p.status !== 'active',
           image: (() => {
             const imgs = p.product_images || [];
             const primary = imgs.find(i => i.is_primary);
@@ -79,48 +94,16 @@ export default function App() {
         }));
         setProducts(mapped);
       } else {
-        // No products in Supabase yet — seed from initialProducts as fallback
         setProducts(initialProducts);
       }
     } catch (err) {
       console.error('Supabase fetch failed, falling back to initial data:', err);
-      // Fallback to localStorage or hardcoded data
-      const saved = localStorage.getItem('noor_products_v4');
-      if (saved) {
-        try { setProducts(JSON.parse(saved)); } catch { setProducts(initialProducts); }
-      } else {
-        setProducts(initialProducts);
-      }
+      setProducts(initialProducts);
+      setCategories(initialCategories);
     } finally {
       setLoadingProducts(false);
     }
   };
-
-  // ─── Secret admin access triggers ──────────────────────────────────────────
-  useEffect(() => {
-    const handleHashChange = () => {
-      if (window.location.hash === '#admin') {
-        setActivePage('admin');
-        window.history.replaceState(null, '', window.location.pathname + window.location.search);
-      }
-    };
-
-    const handleKeyDown = (e) => {
-      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
-        e.preventDefault();
-        setActivePage('admin');
-        window.scrollTo({ top: 0, behavior: 'smooth' });
-      }
-    };
-
-    handleHashChange();
-    window.addEventListener('hashchange', handleHashChange);
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      window.removeEventListener('hashchange', handleHashChange);
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, []);
 
   // ─── Courier order handler ──────────────────────────────────────────────────
   const handleDirectCourierOrder = (product, selectedSize, selectedColor) => {
@@ -147,7 +130,7 @@ export default function App() {
       case 'home':
         return <Home setActivePage={setActivePage} products={products} onCourierOrder={handleDirectCourierOrder} />;
       case 'collections':
-        return <Collections products={products} onCourierOrder={handleDirectCourierOrder} />;
+        return <Collections products={products} categories={categories} onCourierOrder={handleDirectCourierOrder} />;
       case 'new-arrivals':
         return <NewArrivals products={products} setActivePage={setActivePage} onCourierOrder={handleDirectCourierOrder} />;
       case 'branded':
@@ -160,14 +143,6 @@ export default function App() {
             products={products}
             prefilledItem={prefilledOrderItem}
             setPrefilledItem={setPrefilledOrderItem}
-          />
-        );
-      case 'admin':
-        return (
-          <AdminPanel
-            products={products}
-            setProducts={setProducts}
-            setActivePage={setActivePage}
           />
         );
       default:

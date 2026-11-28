@@ -40,7 +40,6 @@ export default function Footer({ setActivePage }) {
             <h4>Studio</h4>
             <button className="f-link" onClick={() => handleLinkClick('home')}>Our Cloth</button>
             <button className="f-link" onClick={() => handleLinkClick('new-arrivals')}>New In</button>
-            <button className="f-link" onClick={() => handleLinkClick('admin')}>Admin Portal</button>
           </div>
         </div>
 
