@@ -101,15 +101,15 @@ export default function Collections({ products, categories: supabaseCategories =
             </div>
           </div>
 
-          {/* Categories Horizontal Scroll Bar */}
+          {/* Categories Wrap Bar (No Horizontal Swiping on Mobile) */}
           <div className="border-t border-black/10 pt-4">
             <span className="block text-[10px] font-bold text-[#8A8781] uppercase tracking-widest mb-3">
               Categories
             </span>
-            <div className="flex overflow-x-auto pb-2 gap-2 scrollbar-none">
+            <div className="flex flex-wrap gap-2">
               <button
                 onClick={() => setSelectedCategory('All')}
-                className={`px-4 py-2 rounded-lg font-semibold text-xs uppercase tracking-wider transition-all shrink-0 cursor-pointer ${
+                className={`px-4 py-2.5 rounded-lg font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer ${
                   selectedCategory === 'All'
                     ? 'bg-[#101010] text-[#EFEDE8]'
                     : 'bg-[#EFEDE8] text-[#101010] hover:bg-black/10'
@@ -121,7 +121,7 @@ export default function Collections({ products, categories: supabaseCategories =
                 <button
                   key={category}
                   onClick={() => setSelectedCategory(category)}
-                  className={`px-4 py-2 rounded-lg font-semibold text-xs uppercase tracking-wider transition-all shrink-0 cursor-pointer ${
+                  className={`px-4 py-2.5 rounded-lg font-semibold text-xs uppercase tracking-wider transition-all cursor-pointer ${
                     selectedCategory === category
                       ? 'bg-[#101010] text-[#EFEDE8]'
                       : 'bg-[#EFEDE8] text-[#101010] hover:bg-black/10'
@@ -134,9 +134,9 @@ export default function Collections({ products, categories: supabaseCategories =
           </div>
         </div>
 
-        {/* Products Grid */}
+        {/* Products Grid (1 col on mobile for easy viewing & tapping, 2-4 cols on larger screens) */}
         {filteredProducts.length > 0 ? (
-          <div className="grid grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 sm:gap-6">
             {filteredProducts.map((product) => {
               const selectedSize = cardSelectedSizes[product.id] || (product.sizes?.length > 0 ? product.sizes[0] : null);
               const selectedColor = cardSelectedColors[product.id] || (product.colors && product.colors.length > 0 ? product.colors[0] : null);
@@ -187,7 +187,7 @@ export default function Collections({ products, categories: supabaseCategories =
                         <span className="block text-[9px] font-bold text-[#8A8781] uppercase tracking-wider mb-1">
                           Style:
                         </span>
-                        <div className="flex flex-wrap gap-1">
+                        <div className="flex flex-wrap gap-1.5">
                           {product.colors.map((color) => {
                             const activeColor = cardSelectedColors[product.id] || product.colors[0];
                             return (
@@ -195,7 +195,7 @@ export default function Collections({ products, categories: supabaseCategories =
                                 key={color}
                                 type="button"
                                 onClick={() => handleColorSelect(product.id, color)}
-                                className={`h-5 px-1.5 rounded text-[9px] font-semibold tracking-wide transition-all cursor-pointer ${
+                                className={`min-h-[32px] px-2.5 rounded-md text-xs font-semibold tracking-wide transition-all cursor-pointer ${
                                   activeColor === color
                                     ? 'bg-[#101010] text-[#EFEDE8]'
                                     : 'bg-[#EFEDE8] text-[#101010] border border-black/10'
@@ -211,17 +211,17 @@ export default function Collections({ products, categories: supabaseCategories =
 
                     {/* Sizes Selection */}
                     <div className="mb-4">
-                      <span className="block text-[9px] font-bold text-[#8A8781] uppercase tracking-wider mb-1">
+                      <span className="block text-[10px] font-bold text-[#8A8781] uppercase tracking-wider mb-1.5">
                         Size:
                       </span>
-                      <div className="flex flex-wrap gap-1">
+                      <div className="flex flex-wrap gap-1.5">
                         {product.sizes && product.sizes.length > 0 ? (
                           product.sizes.map((size) => (
                             <button
                               key={size}
                               type="button"
                               onClick={() => handleSizeSelect(product.id, size)}
-                              className={`h-5 min-w-[22px] px-1 rounded text-[9px] font-semibold transition-all cursor-pointer ${
+                              className={`min-h-[34px] min-w-[36px] px-2.5 rounded-md text-xs font-semibold transition-all cursor-pointer ${
                                 selectedSize === size
                                   ? 'bg-[#101010] text-[#EFEDE8]'
                                   : 'bg-[#EFEDE8] text-[#101010] border border-black/10'
@@ -231,7 +231,7 @@ export default function Collections({ products, categories: supabaseCategories =
                             </button>
                           ))
                         ) : (
-                          <span className="text-[10px] text-[#8A8781]">Free Size</span>
+                          <span className="text-xs text-[#8A8781]">Free Size</span>
                         )}
                       </div>
                     </div>
@@ -239,14 +239,14 @@ export default function Collections({ products, categories: supabaseCategories =
                     <div className="flex gap-2 mt-auto pt-2">
                       <button
                         onClick={() => sendWhatsAppEnquiry(product)}
-                        className="p-2.5 bg-[#EFEDE8] hover:bg-[#101010] hover:text-[#EFEDE8] text-[#101010] border border-black/15 rounded-lg transition-all cursor-pointer flex items-center justify-center shrink-0"
+                        className="px-3.5 py-3 bg-[#EFEDE8] hover:bg-[#101010] hover:text-[#EFEDE8] text-[#101010] border border-black/15 rounded-lg transition-all cursor-pointer flex items-center justify-center shrink-0"
                         title="Enquire on WhatsApp"
                       >
-                        <Send size={14} />
+                        <Send size={16} />
                       </button>
                       <button
                         onClick={() => onCourierOrder(product, selectedSize, selectedColor)}
-                        className="flex-grow flex items-center justify-center bg-[#101010] hover:bg-[#2E2E2E] text-[#EFEDE8] rounded-lg font-bold text-xs py-2.5 uppercase tracking-wider transition-all cursor-pointer"
+                        className="flex-grow flex items-center justify-center bg-[#101010] hover:bg-[#2E2E2E] text-[#EFEDE8] rounded-lg font-bold text-xs py-3 uppercase tracking-wider transition-all cursor-pointer"
                       >
                         <span>Courier Order</span>
                       </button>
