@@ -23,6 +23,10 @@ export default function App() {
   useEffect(() => {
     loadCatalog();
 
+    // Refresh when user switches back to tab
+    const onFocus = () => loadCatalog();
+    window.addEventListener('focus', onFocus);
+
     // Real-time subscription: re-fetch whenever products or categories change
     const channel = supabase
       .channel('catalog-changes')
@@ -34,7 +38,10 @@ export default function App() {
       })
       .subscribe();
 
-    return () => supabase.removeChannel(channel);
+    return () => {
+      window.removeEventListener('focus', onFocus);
+      supabase.removeChannel(channel);
+    };
   }, []);
 
   const loadCatalog = async () => {
