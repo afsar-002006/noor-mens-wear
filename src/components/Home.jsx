@@ -123,7 +123,7 @@ export default function Home({ setActivePage, products, onCourierOrder }) {
 
   const categoryImages = {
     "Shirts": "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=400&auto=format&fit=crop&q=80",
-    "T-Shirts": "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=400&auto=format&fit=crop&q=80",
+    "T-Shirts": "/assets/drop-shoulder-tee.jpg",
     "Jeans": "https://images.unsplash.com/photo-1542272604-787c3835535d?w=400&auto=format&fit=crop&q=80",
     "Pants": "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=400&auto=format&fit=crop&q=80"
   };
