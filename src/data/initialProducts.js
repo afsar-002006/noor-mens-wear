@@ -36,53 +36,6 @@ export const initialProducts = [
     description: "Intricately detailed viscose patterned shirts by John Luther. Lightweight, soft drape fabric for hot summer evenings. Choose between Black Mandala, Olive Floral, and White Mandala."
   },
 
-
-  {
-    id: 9,
-    name: "Vintage Graphic Tee",
-    price: 699,
-    category: "T-Shirts",
-    sizes: ["M", "L", "XL"],
-    image: "https://images.unsplash.com/photo-1521572267360-ee0c2909d518?w=600&auto=format&fit=crop&q=80",
-    isNewArrival: false,
-    isHidden: false,
-    description: "Retro-inspired comfortable cotton graphic t-shirt with dynamic colors."
-  },
-  {
-    id: 10,
-    name: "Distressed Light Wash Denim",
-    price: 1899,
-    category: "Jeans",
-    sizes: ["30", "32", "34", "36"],
-    image: "https://images.unsplash.com/photo-1542272604-787c3835535d?w=600&auto=format&fit=crop&q=80",
-    isNewArrival: true,
-    isHidden: false,
-    description: "Modern light wash denim jeans with subtle distressing for a rugged streetwear style."
-  },
-  {
-    id: 11,
-    name: "Slim Fit Indigo Jeans",
-    price: 1999,
-    category: "Jeans",
-    sizes: ["28", "30", "32", "34", "36"],
-    image: "https://images.unsplash.com/photo-1604176354204-9268737828e4?w=600&auto=format&fit=crop&q=80",
-    isNewArrival: false,
-    isHidden: false,
-    description: "Deep indigo raw-look slim fit denim jeans. Offers exceptional stretch and structure."
-  },
-  {
-    id: 12,
-    name: "Khaki Tailored Chinos",
-    price: 1599,
-    category: "Pants",
-    sizes: ["30", "32", "34", "36"],
-    image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&auto=format&fit=crop&q=80",
-    isNewArrival: false,
-    isHidden: false,
-    description: "Classic stretch cotton chino pants in sand khaki. Tailored fit for all-day comfort."
-  },
-
-
   {
     id: 17,
     name: "Premium Lycra Polo Fit Pants",

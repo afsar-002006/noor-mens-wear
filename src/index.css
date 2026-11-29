@@ -37,6 +37,7 @@
 
 html {
   overflow-x: clip;
+  overscroll-behavior-x: none;
   scroll-behavior: smooth;
 }
 
@@ -44,6 +45,8 @@ body {
   background: var(--bone);
   color: var(--ink);
   overflow-x: clip;
+  overscroll-behavior-x: none;
+  touch-action: pan-y;
   font: 400 15px/1.6 Archivo, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
