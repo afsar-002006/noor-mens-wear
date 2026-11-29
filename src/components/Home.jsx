@@ -133,97 +133,57 @@ export default function Home({ setActivePage, products, onCourierOrder }) {
       {/* 1 · HERO STAGE COMPONENT */}
       <Hero setActivePage={setActivePage} />
 
-      {/* 2 · WELCOME INTRO BLOCK WITH LOGO */}
-      <section className="py-16 bg-[#E4E1DC] border-t border-b border-black/10">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center rv">
-          <div className="w-20 h-20 bg-[#101010] rounded-full flex items-center justify-center overflow-hidden border-2 border-[#c19e3f] shadow-lg mx-auto mb-6 hover:scale-105 transition-transform duration-300">
-            <img 
-              src="/assets/logo.jpg" 
-              alt="Noor Men's Wear Logo" 
-              className="w-full h-full object-cover" 
-            />
-          </div>
-
-          <div className="lbl text-[#c19e3f] mb-3">Welcome to Noor Men's Wear</div>
-          
-          <h2 className="text-3xl sm:text-5xl font-extrabold text-[#101010] tracking-tight uppercase mb-6 leading-tight">
-            Crafting Elegance for the <span className="text-[#c19e3f]">Modern Gentleman</span>
-          </h2>
-          
-          <p className="text-[#5A574F] text-base sm:text-lg font-light leading-relaxed mb-8 max-w-2xl mx-auto">
-            Step inside a world of curated style, high-grade fabrics, and sharp silhouettes. Noor Men's Wear is your neighborhood's premier men's boutique in Tiruttani, dedicated to bringing you the best in daily essentials, sharp business wear, and bespoke group outfits.
-          </p>
-
-          <div className="flex flex-wrap items-center justify-center gap-4">
-            <button
-              onClick={() => {
-                setActivePage('collections');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="btn btn-gold"
-            >
-              <span>View Collections</span>
-            </button>
-            <button
-              onClick={() => {
-                setActivePage('contact');
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-              }}
-              className="btn-line"
-            >
-              Find Our Store
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* 3 · SPECIAL PROMOTIONS & COMBO DEALS */}
-      <section className="py-16 bg-[#101010] text-[#EFEDE8]">
-        <div className="wrap">
-          <div className="text-center mb-12 rv">
-            <span className="lbl text-[#c19e3f] block mb-2">Exclusive Deals & Custom Fitting</span>
-            <h3 className="text-3xl sm:text-4xl font-extrabold uppercase">Special Promotions</h3>
-            <p className="text-white/60 text-xs sm:text-sm max-w-md mx-auto mt-2 font-light">
-              Explore our special combo packages and premium group custom outfits made for your special occasions.
+      {/* 2 · SPECIAL PROMOTIONS & COMBO DEALS */}
+      <section className="py-10 sm:py-12 bg-[#101010] text-[#EFEDE8] border-t border-white/10">
+        <div className="wrap max-w-5xl mx-auto">
+          <div className="text-center mb-7 rv">
+            <span className="lbl text-[#c19e3f] block mb-1.5">Exclusive Deals & Custom Fitting</span>
+            <h3 className="text-2xl sm:text-3xl font-extrabold uppercase tracking-tight">Special Promotions</h3>
+            <p className="text-white/60 text-xs sm:text-sm max-w-md mx-auto mt-1.5 font-light">
+              Value-packed shirt combos and custom group outfits crafted for your special occasions.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-stretch">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5 items-stretch">
             {/* Combo Offer Card */}
-            <div className="rv bg-[#1A1A1A] border border-white/10 rounded-2xl p-8 shadow-xl relative overflow-hidden flex flex-col justify-between">
-              <div className="absolute top-0 right-0 w-28 h-28 overflow-hidden pointer-events-none">
-                <div className="absolute top-4 -right-10 w-36 bg-[#c19e3f] text-[#101010] text-[9px] font-black text-center py-1 uppercase tracking-widest rotate-45">
+            <div className="rv group bg-gradient-to-br from-[#211c12] via-[#181715] to-[#131313] border border-[#c19e3f]/40 hover:border-[#c19e3f]/80 rounded-xl p-5 sm:p-6 shadow-xl relative overflow-hidden flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5">
+              <div className="absolute top-0 right-0 w-24 h-24 overflow-hidden pointer-events-none">
+                <div className="absolute top-3.5 -right-9 w-32 bg-[#c19e3f] text-[#101010] text-[8px] font-black text-center py-0.5 uppercase tracking-widest rotate-45 shadow">
                   Mega Deal
                 </div>
               </div>
-              
+
               <div>
-                <div className="flex items-center justify-between mb-6">
-                  <span className="bg-[#c19e3f]/20 text-[#c19e3f] border border-[#c19e3f]/40 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                    Limited Package
+                <div className="flex items-center gap-2.5 mb-3.5">
+                  <span className="inline-flex items-center gap-1.5 bg-[#c19e3f]/20 text-[#e1d490] border border-[#c19e3f]/40 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                    <Gift size={12} />
+                    Combo Package
                   </span>
-                  <div className="w-10 h-10 rounded-xl bg-[#c19e3f]/10 border border-[#c19e3f]/30 flex items-center justify-center text-[#c19e3f]">
-                    <Gift size={20} />
-                  </div>
+                  <span className="bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-[10px] font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                    ₹333 / Shirt
+                  </span>
                 </div>
 
-                <h4 className="text-2xl sm:text-3xl font-extrabold mb-4 uppercase leading-tight text-white">
-                  3 Shirts for <span className="text-[#c19e3f]">₹999 Only!</span>
-                </h4>
-                
-                <p className="text-white/70 text-sm font-light leading-relaxed mb-6">
-                  Elevate your daily wardrobe with high-quality casual & formal shirts. Mix and match any 3 shirts from our catalog for a special package discount.
+                <div className="flex items-baseline gap-3 mb-2">
+                  <h4 className="text-xl sm:text-2xl font-extrabold uppercase leading-tight text-white">
+                    3 Shirts for <span className="text-[#c19e3f]">₹999</span>
+                  </h4>
+                  <span className="text-xs text-white/40 line-through">₹1,650</span>
+                </div>
+
+                <p className="text-white/70 text-xs sm:text-[13px] font-light leading-relaxed mb-4">
+                  Mix & match any 3 casual or formal shirts from our catalog for an unbeatable combo price.
                 </p>
 
-                <ul className="space-y-2.5 mb-8 text-xs text-white/80">
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1.5 mb-5 text-[11px] text-white/80">
                   {[
-                    "Premium cotton & light summer linen fabrics",
-                    "Choose from solids, checks, stripes & patterns",
-                    "Offer valid for sizes: M, L, XL",
-                    "Complimentary custom fitting adjustments at store"
+                    "Cotton & summer linen",
+                    "Solids, checks & stripes",
+                    "Sizes: M, L, XL",
+                    "Free store fitting"
                   ].map((feature, idx) => (
                     <li key={idx} className="flex items-center">
-                      <CheckCircle2 size={14} className="text-[#c19e3f] mr-2 shrink-0" />
+                      <CheckCircle2 size={13} className="text-[#c19e3f] mr-1.5 shrink-0" />
                       <span>{feature}</span>
                     </li>
                   ))}
@@ -235,31 +195,46 @@ export default function Home({ setActivePage, products, onCourierOrder }) {
                   setActivePage('collections');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="btn btn-gold w-full sm:w-auto self-start"
+                className="btn btn-gold w-full sm:w-auto self-start !py-2.5 !px-5 !text-xs"
               >
                 <span>Shop Combo Deal &rarr;</span>
               </button>
             </div>
 
             {/* Custom Group Shirts Card */}
-            <div className="rv bg-[#1A1A1A] border border-white/10 rounded-2xl p-8 shadow-xl flex flex-col justify-between">
+            <div className="rv group bg-gradient-to-br from-[#171924] via-[#161618] to-[#131313] border border-indigo-400/25 hover:border-indigo-400/60 rounded-xl p-5 sm:p-6 shadow-xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-0.5">
               <div>
-                <div className="flex items-center justify-between mb-6">
-                  <span className="bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                <div className="flex items-center gap-2.5 mb-3.5">
+                  <span className="inline-flex items-center gap-1.5 bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                    <Users size={12} />
                     Bespoke Tailoring
                   </span>
-                  <div className="w-10 h-10 rounded-xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
-                    <Users size={20} />
-                  </div>
+                  <span className="bg-white/5 text-white/70 border border-white/10 text-[10px] font-semibold px-2.5 py-0.5 rounded-full uppercase tracking-wider">
+                    Bulk Discounts
+                  </span>
                 </div>
 
-                <h4 className="text-2xl sm:text-3xl font-extrabold mb-4 uppercase leading-tight text-white">
+                <h4 className="text-xl sm:text-2xl font-extrabold mb-2 uppercase leading-tight text-white">
                   Custom Group & Bulk Orders
                 </h4>
-                
-                <p className="text-white/70 text-sm font-light leading-relaxed mb-8">
-                  Make your celebrations memorable with uniform family outfits. We stitch customized group shirts matching your theme for weddings, festivals, reunions & corporate events.
+
+                <p className="text-white/70 text-xs sm:text-[13px] font-light leading-relaxed mb-4">
+                  Uniform family & team shirts stitched to match your theme for weddings, festivals, reunions & corporate events.
                 </p>
+
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1.5 mb-5 text-[11px] text-white/80">
+                  {[
+                    "Weddings & celebrations",
+                    "Matching color themes",
+                    "All age & size ranges",
+                    "Special bulk pricing"
+                  ].map((feature, idx) => (
+                    <li key={idx} className="flex items-center">
+                      <CheckCircle2 size={13} className="text-indigo-400 mr-1.5 shrink-0" />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
 
               <button
@@ -267,7 +242,7 @@ export default function Home({ setActivePage, products, onCourierOrder }) {
                   setActivePage('contact');
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="btn w-full sm:w-auto self-start bg-indigo-600 text-white hover:bg-indigo-700"
+                className="btn w-full sm:w-auto self-start bg-indigo-600 text-white hover:bg-indigo-500 !py-2.5 !px-5 !text-xs"
               >
                 <span>Enquire Now &rarr;</span>
               </button>
