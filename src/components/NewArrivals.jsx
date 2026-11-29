@@ -99,7 +99,7 @@ export default function NewArrivals({ products, setActivePage, onCourierOrder })
                     <p className="text-xs text-white/60 line-clamp-2 mb-3 leading-relaxed font-light">
                       {product.description || "Fresh arrival crafted from selected materials for maximum visual aesthetics."}
                     </p>
-                    <span className="text-sm font-extrabold text-[#EFEDE8] mb-3 block">₹{product.price || 999}</span>
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-white/60 mb-3 block">Contact Admin for Price</span>
 
                     {/* Color selection */}
                     {product.colors && product.colors.length > 0 && (

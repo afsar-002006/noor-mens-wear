@@ -410,7 +410,7 @@ export default function Home({ setActivePage, products, onCourierOrder }) {
                   <div className="px-1">
                     <span className="text-[9px] font-bold text-[#c19e3f] uppercase tracking-widest block mb-0.5">{product.category}</span>
                     <h4 className="font-bold text-[#101010] text-xs line-clamp-1">{product.name}</h4>
-                    <span className="text-xs font-extrabold text-[#101010] mt-1 block">₹{product.price}</span>
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8A8781] mt-1 block">Contact Admin for Price</span>
                   </div>
                 </div>
               ))}
@@ -519,7 +519,7 @@ export default function Home({ setActivePage, products, onCourierOrder }) {
                     <div className="nm">{p.name}</div>
                     <div className="ct">{p.category}</div>
                   </div>
-                  <div className="pr">₹{p.price}</div>
+                  <div className="pr text-[11px] uppercase tracking-wider text-[#8A8781]">Contact Admin for Price</div>
                 </div>
               </article>
             ))}

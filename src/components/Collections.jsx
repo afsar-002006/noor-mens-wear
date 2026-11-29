@@ -179,7 +179,7 @@ export default function Collections({ products, categories: supabaseCategories =
                     <p className="text-xs text-[#5A574F] line-clamp-2 mb-3 leading-relaxed font-light">
                       {product.description || "Premium styling and high-grade fabrics."}
                     </p>
-                    <span className="text-sm font-extrabold text-[#101010] mb-3 block">₹{product.price || 999}</span>
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#8A8781] mb-3 block">Contact Admin for Price</span>
 
                     {/* Color selection */}
                     {product.colors && product.colors.length > 0 && (
